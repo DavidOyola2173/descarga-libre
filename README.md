@@ -1,2 +1,23 @@
-# descarga-libre
-Aplicación portátil para Windows que descarga video y audio con yt-dlp y FFmpeg.
+# Descarga Libre
+
+Aplicación portátil para Windows de 64 bits que permite descargar video y audio
+de YouTube, YouTube Music y otras plataformas compatibles con yt-dlp.
+
+Pega uno o más enlaces, elige el formato, la calidad y la carpeta de destino.
+La interfaz está disponible en español e inglés e incluye temas claro y oscuro.
+
+## Descargar para Windows
+
+Las versiones portátiles se publican en la sección Releases de este repositorio.
+Descarga `Descarga-Libre-Windows-x64.zip`, extrae la carpeta completa y abre
+`DescargaLibre.exe`.
+
+## Código fuente y compilación
+
+Consulta [las instrucciones del proyecto](LEEME.md).
+
+## Licencia
+
+El código de Descarga Libre se distribuye bajo GPL-3.0-or-later
+(GPL versión 3 o posterior). Los componentes de terceros conservan
+sus respectivas licencias.
