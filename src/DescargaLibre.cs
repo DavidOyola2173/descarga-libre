@@ -181,6 +181,7 @@ internal sealed partial class Ventana : Form
     internal Ventana()
     {
         Text = "Descarga Libre";
+        Icon = Icon.ExtractAssociatedIcon(typeof(Ventana).Assembly.Location);
         StartPosition = FormStartPosition.CenterScreen;
         ClientSize = new Size(640, 620);
         MinimumSize = new Size(500, 622);
@@ -193,8 +194,17 @@ internal sealed partial class Ventana : Form
         foreach (int altura in new[] { 46, 26, 0, 28, 34, 20, 26, 33, 26, 35, 12, 44, 14, 44, 46 })
             panel.RowStyles.Add(altura == 0 ? new RowStyle(SizeType.Percent, 100) : new RowStyle(SizeType.Absolute, altura));
         Controls.Add(panel);
-        panel.Controls.Add(new Label { Text = "Descarga Libre", Dock = DockStyle.Fill, Font = new Font(Font.FontFamily, 23F, FontStyle.Bold) }, 0, 0);
-        panel.Controls.Add(Traducir(Etiqueta(""), "Enlaces · uno por línea", "Links · one per line"), 0, 1);
+        var encabezado = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, Margin = Padding.Empty };
+        encabezado.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 46));
+        encabezado.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        var bandera = new PictureBox { Size = new Size(36, 36), Anchor = AnchorStyles.Left,
+            SizeMode = PictureBoxSizeMode.Zoom, Image = Icon.ToBitmap(), TabStop = false };
+        bandera.Disposed += delegate { bandera.Image.Dispose(); };
+        encabezado.Controls.Add(bandera, 0, 0);
+        encabezado.Controls.Add(new Label { Text = "Descarga Libre", Dock = DockStyle.Fill,
+            TextAlign = ContentAlignment.MiddleLeft, Font = new Font(Font.FontFamily, 23F, FontStyle.Bold) }, 1, 0);
+        panel.Controls.Add(encabezado, 0, 0);
+        panel.Controls.Add(Traducir(Etiqueta(""), "Ingresar enlaces a descargar (uno por línea):", "Enter links to download (one per line):"), 0, 1);
         panel.Controls.Add(enlaces, 0, 2);
         panel.Controls.Add(Traducir(Etiqueta(""), "Plataformas admitidas", "Supported platforms"), 0, 3);
         var plataformas = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false, Margin = new Padding(3, 2, 0, 0) };
