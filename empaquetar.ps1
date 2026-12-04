@@ -33,7 +33,8 @@ $recursos = foreach ($marca in $marcas.Keys) {
 $compilador = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $codigo = @(Get-ChildItem -LiteralPath (Join-Path $raiz 'src') -Filter '*.cs' -File | Select-Object -ExpandProperty FullName)
 $ejecutable = Join-Path $app 'DescargaLibre.exe'
-& $compilador /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ /reference:System.Web.Extensions.dll /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll "/out:$ejecutable" @recursos @codigo
+$icono = Join-Path $raiz 'src\DescargaLibre.ico'
+& $compilador /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ /reference:System.Web.Extensions.dll /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll "/win32icon:$icono" "/out:$ejecutable" @recursos @codigo
 if ($LASTEXITCODE -ne 0) { throw 'No se pudo compilar Descarga Libre.' }
 
 $node = Join-Path $Oficial 'node.exe'
@@ -53,6 +54,7 @@ Copy-Item -LiteralPath $licenciaFfmpeg -Destination (Join-Path $avisos 'FFmpeg-G
 Copy-Item -LiteralPath $licenciaFfmpeg -Destination (Join-Path $app 'GPL-3.0.txt') -Force
 Copy-Item -LiteralPath (Join-Path $Oficial 'Node-LICENSE.txt'),(Join-Path $Oficial 'yt-dlp-THIRD_PARTY_LICENSES.txt') -Destination $avisos -Force
 Copy-Item -LiteralPath $codigo -Destination $fuentes -Force
+Copy-Item -LiteralPath $icono -Destination $fuentes -Force
 Copy-Item -LiteralPath $logos -Destination $fuentes -Recurse -Force
 Copy-Item -LiteralPath (Join-Path $raiz 'LEEME.md'),$PSCommandPath -Destination $app -Force
 
