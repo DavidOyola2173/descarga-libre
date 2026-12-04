@@ -6,7 +6,7 @@ de YouTube, YouTube Music y otras plataformas compatibles con yt-dlp.
 Pega uno o más enlaces, elige el formato, la calidad y la carpeta de destino.
 La interfaz está disponible en español e inglés e incluye temas claro y oscuro.
 
-## Descargar para Windows
+## Descargas
 
 Las versiones portátiles se publican en la sección Releases de este repositorio.
 Descarga `Descarga-Libre-Windows-x64.zip`, extrae la carpeta completa y abre
