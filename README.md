@@ -30,3 +30,9 @@ Consulta [las instrucciones del proyecto](LEEME.md).
 El código de Descarga Libre se distribuye bajo GPL-3.0-or-later
 (GPL versión 3 o posterior). Los componentes de terceros conservan
 sus respectivas licencias.
+
+## Soporte y comunidad
+
+- 💬 [Haz una pregunta o comparte una idea](https://github.com/DavidOyola2173/descarga-libre/discussions).
+- 🐛 [Reporta un error](https://github.com/DavidOyola2173/descarga-libre/issues/new).
+  Incluye tu versión de Descarga Libre, el formato elegido y el mensaje de error, si apareció.
