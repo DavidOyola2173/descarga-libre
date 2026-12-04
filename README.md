@@ -1,12 +1,16 @@
 # Descarga Libre
 
-Aplicación portátil para Windows de 64 bits que permite descargar video y audio
-de YouTube, YouTube Music y otras plataformas compatibles con yt-dlp.
+¿Estás cansado de tener que ir a páginas extrañas con anuncios invasivos o que te descargan malware? Pues ya no más!
 
-Pega uno o más enlaces, elige el formato, la calidad y la carpeta de destino.
-La interfaz está disponible en español e inglés e incluye temas claro y oscuro.
+Esta aplicación portátil para Windows de 64 bits permite descargar videos y audios de plataformas de contenido como YouTube, YouTube Music, TikTok, Twitch y otras plataformas compatibles.
+
+Pega uno o más enlaces del contenido que quieres descargar, elige el formato, la calidad y la carpeta de destino y solo es darle clic a un botón y se descargará todo libremente a tu computador!. La interfaz está disponible en español e inglés e incluye temas claro y oscuro.
+
+Esta aplicación funciona con dos librerías internas llamadas yt-dlp y Ffmpeg, NO hay necesidad de descargarlas, ya están adentro por defecto dentro del software.
 
 ## Descargas
+
+Por ahora está disponible la versión para WINDOWS, pronto se realizará la de LINUX y MAC.
 
 Las versiones portátiles se publican en la sección Releases de este repositorio.
 Descarga `Descarga-Libre-Windows-x64.zip`, extrae la carpeta completa y abre
